@@ -3,11 +3,11 @@
 ID=$(id -u)
 
 VALIDATE(){
-    if([ $? -eq 0 ])
+    if([ $1 -eq 0 ])
     then
-        echo "installation successful"
+        echo "$2...Successfully"
     else
-        echo "installation failed"
+        echo "$2...Failed"
         exit 1
     fi
 }
@@ -22,8 +22,8 @@ fi
 apt-get update
 apt-get install mysql-server -y 
 
-VALIDATE
+VALIDATE $? "Installed MYSQL server"  #VALIDATE $1 $2
 
 apt install git -y 
 
-VALIDATE
+VALIDATE $? "Installed Git"  #VALIDATE $1 $2
