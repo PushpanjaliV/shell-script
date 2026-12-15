@@ -11,7 +11,7 @@ else
 fi
 
     apt-get update
-    apt-get install mysqlll-server -y
+    apt-get install mysql-server -y
 
     #need to validate the installation of mysql-server, we can check the status of mysql service
     systemctl status mysql.service
