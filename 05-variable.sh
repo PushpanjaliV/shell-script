@@ -3,7 +3,7 @@
 #PASSWORD=$2
 
 echo "Enter Username: "
-read USERNAME
+read -s USERNAME
 echo "Enter Password: "
 read -s PASSWORD
 echo "Username: $USERNAME"
