@@ -12,3 +12,13 @@ fi
 
     apt-get update
     apt-get install mysql-server -y
+
+    #need to validate the installation of mysql-server, we can check the status of mysql service
+    systemctl status mysql.service
+    if([ $? -eq 0 ])
+    then
+        echo "mysql-server installed successfully"
+    else
+        echo "mysql-server installation failed"
+        exit 1
+    fi
