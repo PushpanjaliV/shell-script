@@ -20,6 +20,7 @@ VALIDATE(){
         exit 1
     fi
 }
+
 if([ $ID -ne 0 ])
 then
     echo -e "$R ERROR:Please run this script as root or with sudo $N"
