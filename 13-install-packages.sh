@@ -35,7 +35,7 @@ fi
 
 for package in $@
 do
-    apt list --installed   #check installed packages
+    apt list --installed $package &>> $LOGFILE #check installed or not
     if([ $? -ne 0 ])            #$? is a special variable which holds the exit status of last executed command. 0 means success and other than 0 means failure
     then                        #$?=0 application is installed and $?=1 application is not installed
         echo -e "$R $package is not installed $N"
