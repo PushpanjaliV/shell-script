@@ -2,6 +2,9 @@
 
 ID=$(id -u)
 
+TIMESTAMP=$(date +%F-%H-%M-%S)
+
+LOGFILE="/tmp/$0-$TIMESTAMP.log"
 echo "Script name: $0"
 
 VALIDATE(){
@@ -21,11 +24,11 @@ else
     echo "You are root user"
 fi
 
-apt-get update
-apt-get install mysql-server -y 
+apt-get update &>> $LOGFILE
+apt-get install mysql-server -y &>> $LOGFILE
 
 VALIDATE $? "Installed MYSQL server"  #VALIDATE $1 $2
 
-apt install git -y 
+apt install git -y &>> $LOGFILE
 
 VALIDATE $? "Installed Git"  #VALIDATE $1 $2
