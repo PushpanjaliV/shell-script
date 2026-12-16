@@ -1,6 +1,6 @@
 #!/bin/bash
 
-ID=$(id -u)
+ID=$(id -u)  #-u means user ID (UID)...0 for root user and other than 0 is for non-root user--1000 for ubuntu
 
 VALIDATE(){
     if([ $1 -eq 0 ])
