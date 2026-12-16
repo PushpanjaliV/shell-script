@@ -10,4 +10,4 @@ echo "number of arguments passed: $#"
 
 echo "All arguments passed: $@"
 
-echo "scrit name: $0"
+echo "script name: $0"
