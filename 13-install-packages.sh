@@ -35,15 +35,13 @@ fi
 
 for package in $@
 do
-    apt list --installed #check installed packages
-    if([ $? -eq 0 ])  #$? is a special variable which holds the exit status of last executed command. 0 means success and other than 0 means failure
+    apt list --installed   #check installed packages
+    if([ $? -ne 0 ])            #$? is a special variable which holds the exit status of last executed command. 0 means success and other than 0 means failure
     then                        #$?=0 application is installed and $?=1 application is not installed
-        echo -e "$G $package is already installed $N"
-    else
         echo -e "$R $package is not installed $N"
-        apt install $package -y &>> /tmp/$0-$TIMESTAMP.log
-        VALIDATE $? "Installation of $package"  #VALIDATE $1 $2
+        apt install $package -y &>> $LOGFILE
+        VALIDATE $? "Installation of $package"  #VALIDATE $1 $2   
+    else
+        echo -e "$G $package is already installed ... $Y SKIPPING $N"       
     fi
-    
-
 done
