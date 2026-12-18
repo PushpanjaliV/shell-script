@@ -19,7 +19,11 @@ echo -e "Message: $message"
 #echo "$message" | mail -s "High Disk Usage" info@joindevops.com
 
 sh mail.sh "DevOps Team" "High Disk Usage" "$message" "info@joindevops.com" "ALERT High Disk Usage"
-
+#sh <script_name> <parameter1> <parameter2> <parameter3> <parameter4> <parameter5>              
+#sh means execute the script mail.sh with the following parameters:
+#1. "DevOps Team" – The team to whom the alert is addressed.
+#2. "High Disk Usage" – The type of alert.
+#3. "$message" – The message body containing the disk usage details.
 
 #Disk Usage Monitoring Shell Script. It checks disk usage on the Linux server and sends an email alert when a partition reaches the configured threshold.
 # grep -vE 'tmp|File'
